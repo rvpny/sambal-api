@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sambal Api — Rumah Sambal &amp; Nasi Bakar Surabaya</title>
+  <meta name="description" content="Sambal Api: 12 sambal rumahan, nasi bakar arang, dan level pedas yang jujur. Buka di Surabaya setiap hari 10.00–22.00.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --coal: #14100d;
+      --coal-2: #1e1813;
+      --paper: #f5efe2;
+      --chili: #e6391f;
+      --chili-dark: #b52a14;
+      --yellow: #ffd23f;
+      --line: #3a3028;
+      --muted: #a89a8a;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      background: var(--coal);
+      color: var(--paper);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .display { font-family: "Anton", Impact, sans-serif; font-weight: 400; line-height: .95; letter-spacing: .01em; text-transform: uppercase; }
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+    section { scroll-margin-top: 90px; }
+    :focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; }
+    ::selection { background: var(--chili); color: var(--paper); }
+
+    /* Navbar: blocky, no rounded corners */
+    header { border-bottom: 3px solid var(--coal); background: var(--yellow); color: var(--coal); position: sticky; top: 0; z-index: 40; }
+    .nav { display: flex; align-items: stretch; justify-content: space-between; height: 64px; gap: 0; }
+    .brand {
+      display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--coal);
+      font-family: "Anton", Impact, sans-serif; font-size: 1.35rem; letter-spacing: .03em;
+      padding-right: 20px;
+    }
+    .brand svg { width: 26px; height: 26px; }
+    .nav-links { display: flex; }
+    .nav-links a {
+      display: flex; align-items: center; padding: 0 18px; text-decoration: none;
+      color: var(--coal); font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em;
+      border-left: 2px solid rgba(20, 16, 13, .15); transition: background .15s;
+    }
+    .nav-links a:hover { background: var(--coal); color: var(--yellow); }
+    .nav-order {
+      display: flex; align-items: center; padding: 0 22px; text-decoration: none;
+      background: var(--chili); color: var(--paper); font-weight: 700; font-size: .8rem;
+      text-transform: uppercase; letter-spacing: .08em; border-left: 2px solid var(--coal);
+    }
+    .nav-order:hover { background: var(--chili-dark); }
+    .burger { display: none; width: 64px; border: 0; background: var(--coal); color: var(--yellow); cursor: pointer; place-items: center; }
+    .burger svg { width: 22px; height: 22px; }
+    .mobile-panel { display: none; background: var(--coal); }
+    .mobile-panel a {
+      display: block; padding: 15px 24px; color: var(--paper); text-decoration: none;
+      font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: .85rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .mobile-panel.open { display: block; }
+
+    /* Hero */
+    .hero { padding: 64px 0 56px; display: grid; grid-template-columns: 1.25fr .75fr; gap: 36px; align-items: center; }
+    .hero-tag {
+      display: inline-block; background: var(--chili); color: var(--paper);
+      font-weight: 700; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase;
+      padding: 6px 12px; margin-bottom: 20px; transform: rotate(-2deg);
+    }
+    .hero h1 { font-size: clamp(3.4rem, 9vw, 7rem); letter-spacing: .005em; }
+    .hero h1 .outline {
+      color: transparent; -webkit-text-stroke: 2px var(--paper);
+      text-stroke: 2px var(--paper);
+    }
+    .hero h1 .fire { color: var(--chili); }
+    .hero p { color: var(--muted); max-width: 44ch; margin: 22px 0 30px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-hot {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--yellow); color: var(--coal); text-decoration: none;
+      font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: .85rem;
+      padding: 14px 22px; border: 3px solid var(--yellow);
+      box-shadow: 5px 5px 0 var(--chili);
+      transition: transform .15s, box-shadow .15s;
+    }
+    .btn-hot:hover { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--chili); }
+    .btn-out {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: transparent; color: var(--paper); text-decoration: none;
+      font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: .85rem;
+      padding: 14px 22px; border: 3px solid var(--line);
+      transition: border-color .15s, color .15s;
+    }
+    .btn-out:hover { border-color: var(--yellow); color: var(--yellow); }
+
+    .chili-art { position: relative; display: grid; place-items: center; }
+    .chili-ring {
+      width: min(100%, 320px); aspect-ratio: 1; border-radius: 50%;
+      border: 3px dashed var(--line);
+      display: grid; place-items: center;
+      animation: slow-spin 60s linear infinite;
+    }
+    .chili-core {
+      width: 64%; aspect-ratio: 1; border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ff6a4d, var(--chili) 55%, var(--chili-dark));
+      box-shadow: 0 0 0 10px rgba(230, 57, 31, .12), 0 30px 60px -20px rgba(230, 57, 31, .5);
+      display: grid; place-items: center;
+      animation: slow-spin-rev 60s linear infinite;
+    }
+    .chili-core svg { width: 46%; height: 46%; color: var(--yellow); }
+    @keyframes slow-spin { to { transform: rotate(360deg); } }
+    @keyframes slow-spin-rev { to { transform: rotate(-360deg); } }
+    .sticker {
+      position: absolute; background: var(--paper); color: var(--coal);
+      font-weight: 700; font-size: .74rem; text-transform: uppercase; letter-spacing: .06em;
+      padding: 8px 12px; border: 2px solid var(--coal);
+      box-shadow: 3px 3px 0 var(--chili);
+    }
+    .sticker-1 { top: 10%; left: -2%; transform: rotate(-6deg); }
+    .sticker-2 { bottom: 8%; right: -2%; transform: rotate(4deg); background: var(--yellow); }
+
+    /* Ticker */
+    .ticker { background: var(--chili); color: var(--paper); overflow: hidden; border-top: 3px solid var(--coal); border-bottom: 3px solid var(--coal); }
+    .ticker-track {
+      display: flex; gap: 2rem; width: max-content; padding: 10px 0;
+      font-family: "Anton", Impact, sans-serif; font-size: 1rem; letter-spacing: .12em; text-transform: uppercase;
+      animation: ticker 22s linear infinite;
+    }
+    .ticker-track span::after { content: " 🌶"; margin-left: 2rem; }
+    @keyframes ticker { to { transform: translateX(-50%); } }
+
+    /* Menu cards with offset shadows */
+    .section { padding: clamp(64px, 8vw, 100px) 0; }
+    .section-head { margin-bottom: 40px; display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .section-head h2 { font-size: clamp(2.4rem, 5vw, 4rem); }
+    .section-head h2 span { color: var(--chili); }
+    .section-head p { color: var(--muted); max-width: 40ch; margin-bottom: 6px; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card {
+      background: var(--coal-2); border: 2px solid var(--line); padding: 24px;
+      display: flex; flex-direction: column; gap: 14px;
+      transition: transform .18s, border-color .18s, box-shadow .18s;
+    }
+    .card:hover { transform: translate(-3px, -3px); border-color: var(--yellow); box-shadow: 6px 6px 0 var(--chili); }
+    .card .num {
+      font-family: "Anton", Impact, sans-serif; font-size: 2.4rem; color: var(--line);
+      line-height: 1;
+    }
+    .card:hover .num { color: var(--chili); }
+    .card h3 { font-size: 1.35rem; letter-spacing: .02em; }
+    .card p { color: var(--muted); font-size: .85rem; flex: 1; }
+    .card .row { display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed var(--line); padding-top: 12px; }
+    .card .price { font-weight: 700; color: var(--yellow); }
+    .card .spicy { font-size: .72rem; color: var(--chili); font-weight: 700; letter-spacing: .04em; }
+
+    /* Level selector */
+    .level-box { background: var(--paper); color: var(--coal); border: 3px solid var(--coal); box-shadow: 8px 8px 0 var(--chili); padding: clamp(24px, 4vw, 40px); }
+    .level-box h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); margin-bottom: 8px; }
+    .level-box > p { color: #6b5d4f; margin-bottom: 24px; max-width: 52ch; }
+    .levels { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+    .level-btn {
+      font-family: "Space Grotesk", sans-serif; font-weight: 700; cursor: pointer;
+      border: 3px solid var(--coal); background: transparent; color: var(--coal);
+      padding: 10px 16px; font-size: .85rem; text-transform: uppercase;
+      transition: background .15s, color .15s, transform .15s;
+    }
+    .level-btn:hover { transform: translateY(-2px); }
+    .level-btn[aria-pressed="true"] { background: var(--chili); color: var(--paper); box-shadow: 4px 4px 0 var(--coal); }
+    .level-display { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .flames { display: flex; gap: 4px; font-size: 1.6rem; line-height: 1; }
+    .flame { filter: grayscale(1); opacity: .25; transition: filter .2s, opacity .2s, transform .2s; }
+    .flame.on { filter: none; opacity: 1; transform: scale(1.08); }
+    .level-desc { font-weight: 600; }
+
+    /* Visit */
+    .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 3px solid var(--line); }
+    .visit-col { padding: clamp(24px, 4vw, 36px); }
+    .visit-col + .visit-col { border-left: 3px solid var(--line); }
+    .visit-col h3 { font-size: 1.3rem; color: var(--yellow); margin-bottom: 12px; }
+    .visit-col p { color: var(--muted); font-size: .9rem; }
+    .visit-col a { color: var(--paper); text-decoration: none; border-bottom: 2px solid var(--chili); }
+    .visit-col a:hover { color: var(--chili); }
+    .hours { margin-top: 18px; display: grid; gap: 6px; font-size: .85rem; }
+    .hours div { display: flex; justify-content: space-between; border-bottom: 1px dotted var(--line); padding-bottom: 4px; color: var(--muted); }
+    .hours div b { color: var(--paper); }
+
+    /* Footer */
+    footer { border-top: 3px solid var(--line); padding: 0 0 24px; }
+    .footer-cta {
+      display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+      padding: 36px 0;
+    }
+    .footer-cta h2 { font-size: clamp(2rem, 5vw, 3.4rem); }
+    .footer-cta h2 span { color: var(--chili); }
+    .footer-bottom {
+      display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      border-top: 1px solid var(--line); padding-top: 18px;
+      color: var(--muted); font-size: .78rem;
+    }
+    .footer-bottom a { color: var(--muted); text-decoration: none; }
+    .footer-bottom a:hover { color: var(--yellow); }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding-top: 48px; }
+      .chili-art { order: -1; max-width: 260px; margin: 0 auto; }
+      .cards { grid-template-columns: 1fr 1fr; }
+      .visit-grid { grid-template-columns: 1fr; }
+      .visit-col + .visit-col { border-left: 0; border-top: 3px solid var(--line); }
+    }
+    @media (max-width: 640px) {
+      .nav-links, .nav-order { display: none; }
+      .burger { display: grid; }
+      .cards { grid-template-columns: 1fr; }
+      .section-head { flex-direction: column; align-items: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#atas">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c2 4 6 5 6 10a6 6 0 0 1-12 0c0-3 2-4 3-6 0 2 1 3 2 3 1 0 1.5-1 1.5-2.5C12.5 5 12 3 12 2Z"/></svg>
+      Sambal Api
+    </a>
+    <nav class="nav-links">
+      <a href="#menu">Menu</a>
+      <a href="#level">Level Pedas</a>
+      <a href="#mampir">Mampir</a>
+    </nav>
+    <a class="nav-order" href="#mampir">Pesan Sekarang</a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="mobile-panel" aria-label="Buka menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <div class="mobile-panel" id="mobile-panel">
+    <a href="#menu">Menu</a>
+    <a href="#level">Level Pedas</a>
+    <a href="#mampir">Mampir</a>
+    <a href="#mampir">Pesan Sekarang</a>
+  </div>
+</header>
+
+<main id="atas">
+  <section class="wrap hero">
+    <div>
+      <span class="hero-tag">Sambal rumahan · Surabaya</span>
+      <h1>Pedas itu <span class="outline">jujur.</span><br><span class="fire">Bukan gaya.</span></h1>
+      <p>12 sambal ditumbuk manual setiap pagi, nasi bakar arang, dan level pedas yang bisa kamu atur sendiri. Tidak ada yang disembunyikan.</p>
+      <div class="hero-actions">
+        <a class="btn-hot" href="#menu">Lihat Menu</a>
+        <a class="btn-out" href="#level">Cek Level Pedas</a>
+      </div>
+    </div>
+    <div class="chili-art" aria-hidden="true">
+      <div class="chili-ring">
+        <div class="chili-core">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c2 4 6 5 6 10a6 6 0 0 1-12 0c0-3 2-4 3-6 0 2 1 3 2 3 1 0 1.5-1 1.5-2.5C12.5 5 12 3 12 2Z"/></svg>
+        </div>
+      </div>
+      <span class="sticker sticker-1">Ditumbuk manual</span>
+      <span class="sticker sticker-2">Sejak 2016</span>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Pedas jujur</span><span>Nasi bakar arang</span><span>Sambal segar tiap pagi</span><span>Level 1–5</span>
+      <span>Pedas jujur</span><span>Nasi bakar arang</span><span>Sambal segar tiap pagi</span><span>Level 1–5</span>
+    </div>
+  </div>
+
+  <section id="menu" class="wrap section">
+    <div class="section-head">
+      <h2>Menu <span>panas.</span></h2>
+      <p>Semua sambal dibuat hari itu juga. Habis, ya habis.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <span class="num">01</span>
+        <h3>Nasi Bakar Sambal Teri</h3>
+        <p>Nasi arang dibungkus daun pisang, sambal teri medan, kemangi.</p>
+        <div class="row"><span class="price">Rp 38.000</span><span class="spicy">🌶🌶🌶</span></div>
+      </article>
+      <article class="card">
+        <span class="num">02</span>
+        <h3>Ayam Geprek Api</h3>
+        <p>Ayam crispy, digeprek dengan sambal bawang merah mentah.</p>
+        <div class="row"><span class="price">Rp 32.000</span><span class="spicy">🌶🌶🌶🌶</span></div>
+      </article>
+      <article class="card">
+        <span class="num">03</span>
+        <h3>Tahu Telur Kecap</h3>
+        <p>Tahu goreng, telur, kecap manis, sambal petis.</p>
+        <div class="row"><span class="price">Rp 26.000</span><span class="spicy">🌶</span></div>
+      </article>
+      <article class="card">
+        <span class="num">04</span>
+        <h3>Sambal Ijo Ikan Asin</h3>
+        <p>Cabe hijau tumbuk kasar, ikan asin jambal, tomat hijau.</p>
+        <div class="row"><span class="price">Rp 30.000</span><span class="spicy">🌶🌶</span></div>
+      </article>
+      <article class="card">
+        <span class="num">05</span>
+        <h3>Mie Goreng Api</h3>
+        <p>Mie kuning, kol, telur, sambal kering bubuk cabai rawit.</p>
+        <div class="row"><span class="price">Rp 28.000</span><span class="spicy">🌶🌶🌶🌶🌶</span></div>
+      </article>
+      <article class="card">
+        <span class="num">06</span>
+        <h3>Es Teh Manis Jumbo</h3>
+        <p>Teh tubruk, gula batu, es plastik. Peredam wajib.</p>
+        <div class="row"><span class="price">Rp 12.000</span><span class="spicy">❄️</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="level" class="wrap section" style="padding-top: 0;">
+    <div class="level-box">
+      <h2>Pilih level pedasmu.</h2>
+      <p>Level 1 masih ramah untuk pemula. Level 5 pakai cabai rawit utuh — kamu sudah diperingatkan.</p>
+      <div class="levels" role="group" aria-label="Pilih level pedas">
+        <button class="level-btn" type="button" data-level="1" aria-pressed="true">Level 1</button>
+        <button class="level-btn" type="button" data-level="2" aria-pressed="false">Level 2</button>
+        <button class="level-btn" type="button" data-level="3" aria-pressed="false">Level 3</button>
+        <button class="level-btn" type="button" data-level="4" aria-pressed="false">Level 4</button>
+        <button class="level-btn" type="button" data-level="5" aria-pressed="false">Level 5</button>
+      </div>
+      <div class="level-display">
+        <div class="flames" id="flames" aria-hidden="true">
+          <span class="flame on">🔥</span><span class="flame">🔥</span><span class="flame">🔥</span><span class="flame">🔥</span><span class="flame">🔥</span>
+        </div>
+        <span class="level-desc" id="level-desc" aria-live="polite">Rasa cabai besar, manis sedikit. Aman untuk semua.</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="mampir" class="wrap section" style="padding-top: 0;">
+    <div class="visit-grid">
+      <div class="visit-col">
+        <h3>Mampir</h3>
+        <p>Jl. Manyar Jaya No. 7<br>Surabaya, Jawa Timur 60232</p>
+        <p style="margin-top: 12px;">WhatsApp: <a href="https://wa.me/6281234567890">(+62) 812-3456-7890</a></p>
+        <p style="margin-top: 6px;">Instagram: <a href="https://instagram.com">@sambalapi</a></p>
+      </div>
+      <div class="visit-col">
+        <h3>Jam Buka</h3>
+        <div class="hours">
+          <div>Senin–Kamis <b>10.00–22.00</b></div>
+          <div>Jumat–Sabtu <b>10.00–23.00</b></div>
+          <div>Minggu <b>11.00–21.00</b></div>
+          <div>Tanggal merah <b>Buka</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="wrap">
+    <div class="footer-cta">
+      <h2>Laper? <span>Mampir.</span></h2>
+      <a class="btn-hot" href="https://wa.me/6281234567890">Pesan via WhatsApp</a>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Sambal Api · Surabaya</span>
+      <span>Cabai lokal, tangan manusia, bukan mesin.</span>
+      <a href="#atas">Naik ↑</a>
+    </div>
+  </footer>
+</main>
+
+<script>
+  const burger = document.querySelector('.burger');
+  const mobile = document.getElementById('mobile-panel');
+  if (burger && mobile) {
+    burger.addEventListener('click', () => {
+      const open = burger.getAttribute('aria-expanded') === 'true';
+      burger.setAttribute('aria-expanded', String(!open));
+      mobile.classList.toggle('open', !open);
+    });
+    mobile.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      mobile.classList.remove('open');
+      burger.setAttribute('aria-expanded', 'false');
+    }));
+  }
+
+  const descs = {
+    1: 'Rasa cabai besar, manis sedikit. Aman untuk semua.',
+    2: 'Mulai hangat. Cabai merah + sedikit rawit.',
+    3: 'Keringat mulai keluar. Rawit ikut masuk.',
+    4: 'Serius. Rawit dominan, cabai kering ditambahkan.',
+    5: 'Ekstrem. Rawit utuh, tanpa pengurangan. Minum susu, bukan air.'
+  };
+  const buttons = document.querySelectorAll('.level-btn');
+  const flames = document.querySelectorAll('#flames .flame');
+  const desc = document.getElementById('level-desc');
+  buttons.forEach(btn => btn.addEventListener('click', () => {
+    const level = Number(btn.dataset.level);
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    flames.forEach((f, i) => f.classList.toggle('on', i < level));
+    desc.textContent = descs[level];
+  }));
+</script>
+
+</body>
+</html>
